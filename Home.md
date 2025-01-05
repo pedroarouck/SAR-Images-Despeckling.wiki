@@ -7,7 +7,7 @@ As distâncias estocásticas desempenham um papel crucial na avaliação da efic
 ---
 
 ### **1. Kullback-Leibler Divergence (KL Divergence)**  
-- **Contexto:**  
+- **Descrição:**  
   A KL Divergence mede o "custo" de usar a distribuição \( Q \) (imagem filtrada) como uma aproximação da distribuição \( P \) (imagem original). É amplamente usada em aprendizado de máquina para avaliar diferenças entre distribuições de probabilidade.  
   Como imagens SAR têm características complexas e padrões de ruído intrínseco, a KL pode revelar onde o modelo falhou em capturar as nuances dos dados originais.  
 - **Valores:**  
@@ -17,7 +17,7 @@ As distâncias estocásticas desempenham um papel crucial na avaliação da efic
 ---
 
 ### **2. Rényi Divergence**  
-- **Contexto:**  
+- **Descrição:**  
   Uma generalização da KL Divergence, com um parâmetro \( \alpha \) que ajusta a sensibilidade a diferentes tipos de desvios. É útil para explorar como discrepâncias específicas entre \( P \) e \( Q \) variam dependendo do peso dado às diferenças pequenas ou grandes.  
   Em imagens SAR, pode destacar padrões específicos do ruído speckle que são mais difíceis de modelar.  
 - **Valores:**  
@@ -27,7 +27,7 @@ As distâncias estocásticas desempenham um papel crucial na avaliação da efic
 ---
 
 ### **3. Hellinger Distance**  
-- **Contexto:**  
+- **Descrição:**  
   Mede a similaridade geométrica entre \( P \) e \( Q \), considerando a raiz quadrada das probabilidades. É menos sensível a outliers do que a KL Divergence e é usada quando se deseja uma métrica mais robusta para diferenças pequenas.  
   Em imagens SAR, pode indicar quão bem o modelo preservou padrões texturais e de intensidade.  
 - **Valores:**  
@@ -37,7 +37,7 @@ As distâncias estocásticas desempenham um papel crucial na avaliação da efic
 ---
 
 ### **4. Bhattacharyya Distance**  
-- **Contexto:**  
+- **Descrição:**  
   Mede a sobreposição entre \( P \) e \( Q \), sendo diretamente relacionada à similaridade entre distribuições. Quanto maior a sobreposição, mais similares são as distribuições.  
   Em imagens SAR, pode destacar o quão bem o modelo preservou os padrões de intensidade subjacentes às texturas ruidosas.  
 - **Valores:**  
@@ -47,7 +47,7 @@ As distâncias estocásticas desempenham um papel crucial na avaliação da efic
 ---
 
 ### **5. Jensen-Shannon Divergence (JS Divergence)**  
-- **Contexto:**  
+- **Descrição:**  
   Uma versão suavizada e simétrica da KL Divergence, que avalia a semelhança mútua entre \( P \) e \( Q \) usando sua média geométrica. É sempre finita e interpretável em comparação com a KL.  
   Em imagens SAR, é útil para capturar diferenças gerais sem ser influenciada por outliers extremos.  
 - **Valores:**  
@@ -57,7 +57,7 @@ As distâncias estocásticas desempenham um papel crucial na avaliação da efic
 ---
 
 ### **6. Arithmetic-Geometric Distance**  
-- **Contexto:**  
+- **Descrição:**  
   Baseia-se na diferença entre as médias aritmética e geométrica das distribuições, fornecendo uma métrica sensível a discrepâncias na escala e forma.  
   Em imagens SAR, pode indicar mudanças globais nas intensidades ou padrões devido à filtragem.  
 - **Valores:**  
@@ -67,7 +67,7 @@ As distâncias estocásticas desempenham um papel crucial na avaliação da efic
 ---
 
 ### **7. Triangular Distance**  
-- **Contexto:**  
+- **Descrição:**  
   Mede as diferenças quadráticas normalizadas entre \( P \) e \( Q \). É uma métrica intuitiva para analisar discrepâncias pontuais.  
   Em imagens SAR, pode revelar onde o modelo falhou em restaurar padrões locais específicos.  
 - **Valores:**  
@@ -77,7 +77,7 @@ As distâncias estocásticas desempenham um papel crucial na avaliação da efic
 ---
 
 ### **8. Harmonic Mean Distance**  
-- **Contexto:**  
+- **Descrição:**  
   Usa a média harmônica das probabilidades para medir similaridade, sendo mais sensível a diferenças extremas.  
   Em imagens SAR, pode capturar discrepâncias específicas em regiões críticas da imagem, como bordas ou texturas de alto contraste.  
 - **Valores:**  
