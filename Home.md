@@ -1,77 +1,91 @@
-# Wiki: Interpretação das Distâncias Estocásticas em Imagens SAR
+# Distâncias Estocásticas no Contexto de Filtragem de Ruído Speckle
 
 Este documento visa detalhar as distâncias estocásticas utilizadas no projeto, fornecendo contexto, interpretação e significado de seus valores no cenário de remoção de ruído speckle em imagens SAR (Radar de Abertura Sintética).
 
----
-
-## **1. Kullback-Leibler Divergence (KL Divergence)**
-- **Contexto:** Mede o "custo" de usar a distribuição da imagem filtrada ( \( Q \) ) como aproximação da distribuição da imagem original ( \( P \) ). É amplamente empregada em aprendizado de máquina para avaliar diferenças entre distribuições.
-- **Valores:**
-  - **Baixos:** A distribuição da imagem filtrada preserva bem as informações da imagem original.
-  - **Altos:** Indicam que a reconstrução está distante da distribuição original, sugerindo artefatos ou perda de informação.
+As distâncias estocásticas desempenham um papel crucial na avaliação da eficácia de modelos de filtragem de ruído, como as Redes Neurais Convolucionais aplicadas à remoção de ruído speckle em imagens SAR. Abaixo, apresentamos as principais distâncias utilizadas no projeto, juntamente com seu contexto, interpretação e o que seus valores representam.
 
 ---
 
-## **2. Rényi Divergence**
-- **Contexto:** Generalização da KL Divergence com um parâmetro ( \( \alpha \) ) que ajusta a sensibilidade a desvios. Permite analisar como as discrepâncias variam com pesos atribuídos às diferenças pequenas ou grandes.
-- **Valores:**
-  - **Baixos:** Pequenas diferenças entre as distribuições mesmo com variações em \( \alpha \), sugerindo um modelo robusto.
-  - **Altos:** Mostram que o modelo tem dificuldades em capturar nuances específicas do ruído ou texturas.
+### **1. Kullback-Leibler Divergence (KL Divergence)**  
+- **Contexto:**  
+  A KL Divergence mede o "custo" de usar a distribuição \( Q \) (imagem filtrada) como uma aproximação da distribuição \( P \) (imagem original). É amplamente usada em aprendizado de máquina para avaliar diferenças entre distribuições de probabilidade.  
+  Como imagens SAR têm características complexas e padrões de ruído intrínseco, a KL pode revelar onde o modelo falhou em capturar as nuances dos dados originais.  
+- **Valores:**  
+  - **Baixos:** Indicam que a imagem filtrada preserva bem a informação da distribuição original, ou seja, o modelo conseguiu capturar a essência das características sem introduzir grandes distorções.  
+  - **Altos:** Sugerem que a reconstrução está distante da distribuição original, o que pode significar que o modelo introduziu artefatos ou perdeu informações importantes.
 
 ---
 
-## **3. Hellinger Distance**
-- **Contexto:** Mede a similaridade geométrica entre \( P \) e \( Q \) , menos sensível a outliers. Útil para avaliar quão bem padrões texturais e de intensidade foram preservados.
-- **Valores:**
-  - **Baixos (próximos de 0):** Características probabilísticas preservadas fielmente.
-  - **Altos (próximos de 1):** Falta de correspondência significativa entre distribuições, indicando alterações significativas.
+### **2. Rényi Divergence**  
+- **Contexto:**  
+  Uma generalização da KL Divergence, com um parâmetro \( \alpha \) que ajusta a sensibilidade a diferentes tipos de desvios. É útil para explorar como discrepâncias específicas entre \( P \) e \( Q \) variam dependendo do peso dado às diferenças pequenas ou grandes.  
+  Em imagens SAR, pode destacar padrões específicos do ruído speckle que são mais difíceis de modelar.  
+- **Valores:**  
+  - **Baixos:** Indicam que as diferenças entre \( P \) e \( Q \) são mínimas, mesmo ao variar o parâmetro \( \alpha \), sugerindo que o modelo é robusto em várias condições.  
+  - **Altos:** Mostram que o modelo tem dificuldades em capturar nuances específicas do ruído ou das texturas da imagem original.
 
 ---
 
-## **4. Bhattacharyya Distance**
-- **Contexto:** Mede a sobreposição entre distribuições \( P \) e \( Q \) , sendo diretamente ligada à similaridade entre elas.
-- **Valores:**
-  - **Baixos:** Grande sobreposição entre distribuições, com boa preservação de características estatísticas.
-  - **Altos:** Baixa sobreposição, indicando que a filtragem alterou a distribuição significativamente.
+### **3. Hellinger Distance**  
+- **Contexto:**  
+  Mede a similaridade geométrica entre \( P \) e \( Q \), considerando a raiz quadrada das probabilidades. É menos sensível a outliers do que a KL Divergence e é usada quando se deseja uma métrica mais robusta para diferenças pequenas.  
+  Em imagens SAR, pode indicar quão bem o modelo preservou padrões texturais e de intensidade.  
+- **Valores:**  
+  - **Baixos (próximos de 0):** Sugerem que a imagem filtrada preserva fielmente as características probabilísticas da original.  
+  - **Altos (próximos de 1):** Indicam uma falta de correspondência significativa entre as distribuições, geralmente associada a falhas do modelo em remover adequadamente o ruído.
 
 ---
 
-## **5. Jensen-Shannon Divergence (JS Divergence)**
-- **Contexto:** Versão simétrica e suavizada da KL Divergence, avaliando similaridade mótua entre \( P \) e \( Q \) . Sempre finita e mais interpretável.
-- **Valores:**
-  - **Baixos:** Alta similaridade geral, preservação das características.
-  - **Altos:** Divergências significativas, associadas a perda de informações ou reconstrução inadequada.
+### **4. Bhattacharyya Distance**  
+- **Contexto:**  
+  Mede a sobreposição entre \( P \) e \( Q \), sendo diretamente relacionada à similaridade entre distribuições. Quanto maior a sobreposição, mais similares são as distribuições.  
+  Em imagens SAR, pode destacar o quão bem o modelo preservou os padrões de intensidade subjacentes às texturas ruidosas.  
+- **Valores:**  
+  - **Baixos:** Indicam uma grande sobreposição entre as distribuições, sugerindo que o modelo preservou bem as características estatísticas da imagem original.  
+  - **Altos:** Apontam uma baixa sobreposição, indicando que a filtragem alterou significativamente a distribuição, possivelmente perdendo detalhes cruciais.
 
 ---
 
-## **6. Arithmetic-Geometric Distance**
-- **Contexto:** Baseada na diferença entre as médias aritmética e geométrica, sensível a discrepâncias na escala e forma das distribuições.
-- **Valores:**
-  - **Baixos:** Preservação da estrutura geral e escala das intensidades.
-  - **Altos:** Alterações significativas, como perda de contraste ou introdução de artefatos.
+### **5. Jensen-Shannon Divergence (JS Divergence)**  
+- **Contexto:**  
+  Uma versão suavizada e simétrica da KL Divergence, que avalia a semelhança mútua entre \( P \) e \( Q \) usando sua média geométrica. É sempre finita e interpretável em comparação com a KL.  
+  Em imagens SAR, é útil para capturar diferenças gerais sem ser influenciada por outliers extremos.  
+- **Valores:**  
+  - **Baixos:** Indicam alta similaridade entre a imagem original e a filtrada, com uma preservação geral das características.  
+  - **Altos:** Mostram divergências significativas, geralmente associadas a uma reconstrução inadequada ou perda de informações.
 
 ---
 
-## **7. Triangular Distance**
-- **Contexto:** Mede diferenças quadráticas normalizadas, intuitiva para avaliar discrepâncias pontuais.
-- **Valores:**
-  - **Baixos:** Valores das intensidades muito próximos dos originais.
-  - **Altos:** Diferenças significativas, associadas a artefatos locais ou erros de reconstrução.
+### **6. Arithmetic-Geometric Distance**  
+- **Contexto:**  
+  Baseia-se na diferença entre as médias aritmética e geométrica das distribuições, fornecendo uma métrica sensível a discrepâncias na escala e forma.  
+  Em imagens SAR, pode indicar mudanças globais nas intensidades ou padrões devido à filtragem.  
+- **Valores:**  
+  - **Baixos:** Sugerem que o modelo manteve a estrutura geral e a escala das intensidades.  
+  - **Altos:** Apontam alterações significativas, como perda de contraste ou introdução de artefatos.
 
 ---
 
-## **8. Harmonic Mean Distance**
-- **Contexto:** Utiliza a média harmônica das probabilidades, sensível a diferenças extremas.
-- **Valores:**
-  - **Baixos:** Discrepâncias extremas entre \( P \) e \( Q \) foram minimizadas.
-  - **Altos:** Existem regiões críticas onde a fidelidade das características não foi preservada.
+### **7. Triangular Distance**  
+- **Contexto:**  
+  Mede as diferenças quadráticas normalizadas entre \( P \) e \( Q \). É uma métrica intuitiva para analisar discrepâncias pontuais.  
+  Em imagens SAR, pode revelar onde o modelo falhou em restaurar padrões locais específicos.  
+- **Valores:**  
+  - **Baixos:** Indicam que os valores das intensidades da imagem filtrada estão muito próximos dos originais.  
+  - **Altos:** Mostram grandes diferenças, geralmente relacionadas a artefatos locais ou erros de reconstrução.
 
 ---
 
-### **Resumo Geral**
-As distâncias estocásticas oferecem uma maneira robusta de avaliar a qualidade da remoção de ruído speckle em imagens SAR, indo além das métricas visuais tradicionais como PSNR e SSIM.
-- **Valores baixos**: Indicam boa preservação das características originais, com remoção eficaz do ruído.
-- **Valores altos**: Sugerem falhas do modelo em preservar informações cruciais ou introdução de artefatos.
+### **8. Harmonic Mean Distance**  
+- **Contexto:**  
+  Usa a média harmônica das probabilidades para medir similaridade, sendo mais sensível a diferenças extremas.  
+  Em imagens SAR, pode capturar discrepâncias específicas em regiões críticas da imagem, como bordas ou texturas de alto contraste.  
+- **Valores:**  
+  - **Baixos:** Indicam que mesmo as discrepâncias extremas entre \( P \) e \( Q \) foram minimizadas.  
+  - **Altos:** Sugerem que há regiões críticas onde o modelo não conseguiu preservar a fidelidade das características.
 
-A análise combinada dessas distâncias permite uma compreensão mais profunda da eficácia do modelo em reconstruir imagens SAR sem ruído.
+---
 
+### **Resumo Final**
+- **Valores baixos nas distâncias estocásticas:** Geralmente indicam que o modelo preservou bem as características estatísticas e estruturais da imagem original, removendo o ruído sem causar alterações significativas.  
+- **Valores altos:** Apontam falhas do modelo em preservar a distribuição original, introduzindo artefatos, perdendo detalhes importantes ou não removendo adequadamente o ruído.
