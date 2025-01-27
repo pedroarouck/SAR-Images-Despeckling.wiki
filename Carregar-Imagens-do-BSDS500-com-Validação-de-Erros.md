@@ -1,5 +1,3 @@
-# Carregar Imagens do BSDS500 com Validação de Erros
-
 ## Descrição
 Esta função é responsável por carregar imagens em escala de cinza de uma pasta específica, com validação extensiva de erros para garantir que o processo seja robusto e confiável. Ela verifica a existência da pasta, valida os arquivos e trata exceções para evitar interrupções durante a execução.
 
