@@ -1,6 +1,6 @@
 ## Referencial teórico
 
-O conteúdo apresentado nesta página tem como base a **Seção II — *The (G^0) Distribution for Speckled Data*** do artigo:
+O conteúdo apresentado nesta página tem como base a **Seção II — *The ($G^0) Distribution for Speckled Data*** do artigo:
 
 Nascimento, A. D. C.; Cintra, R. J.; Frery, A. C.
 *Hypothesis Testing in Speckled Data With Stochastic Distances*.
