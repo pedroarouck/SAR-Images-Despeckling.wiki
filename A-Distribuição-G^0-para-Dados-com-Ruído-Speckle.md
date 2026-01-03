@@ -1,6 +1,6 @@
 ## Referencial teórico
 
-O conteúdo apresentado nesta página tem como base a **Seção II — *The ($G^0) Distribution for Speckled Data*** do artigo:
+O conteúdo apresentado nesta página tem como base a **Seção II — *The ($\G^0) Distribution for Speckled Data*** do artigo:
 
 Nascimento, A. D. C.; Cintra, R. J.; Frery, A. C.
 *Hypothesis Testing in Speckled Data With Stochastic Distances*.
@@ -15,11 +15,11 @@ Diferentemente de muitas classes de ruído encontradas em sistemas de imagem óp
 No contexto da estatística óptica, o modelo que se mostrou mais bem-sucedido para a análise de dados afetados por speckle é o **modelo multiplicativo**. Esse modelo surge diretamente da **física do processo de formação da imagem** e tem se mostrado particularmente adequado para descrever a distribuição do sinal de retorno em imagens de Radar de Abertura Sintética (SAR).
 
 De acordo com esse modelo, cada elemento da imagem é descrito como a realização de uma variável aleatória ( Z ), denominada **retorno**, definida como o produto de duas variáveis aleatórias independentes:
-
+ $\`
 [
 Z = X \cdot Y
 ]
-
+\`$ 
 A variável aleatória ( X ) modela o **retroespalhamento do terreno**, incorporando as propriedades físicas e estruturais da superfície observada, enquanto a variável aleatória ( Y ) modela o **ruído speckle**, associado ao processo de aquisição coerente.
 
 Embora sistemas de imagem coerente sejam capazes de fornecer informações complexas em cada pixel, contendo simultaneamente amplitude e fase, na maioria das aplicações práticas utiliza-se apenas a **amplitude** ou a **intensidade** do sinal de retorno. Sem perda de generalidade, neste trabalho considera-se exclusivamente o **formato de intensidade** das imagens.
